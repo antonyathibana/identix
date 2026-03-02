@@ -1,62 +1,148 @@
-import { useState } from "react";
-import { motion } from "framer-motion";
+import { useState, useEffect } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import { 
   Shield, 
-  Mail, 
-  Lock, 
-  Eye, 
-  EyeOff, 
-  ArrowRight, 
   Loader2,
-  Chrome,
-  Github,
-  Apple
+  CheckCircle2,
+  XCircle,
+  RotateCcw,
+  Copy,
+  Check,
+  ArrowLeft
 } from "lucide-react";
 
 const LoginScreen = ({ onLogin, onNavigateToRegister }) => {
   const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [showPassword, setShowPassword] = useState(false);
-  const [rememberMe, setRememberMe] = useState(false);
+  const [otp, setOtp] = useState("");
+  const [generatedOtp, setGeneratedOtp] = useState("");
+  const [otpSent, setOtpSent] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
-  const [errors, setErrors] = useState({});
+  const [countdown, setCountdown] = useState(30);
+  const [isVerified, setIsVerified] = useState(false);
+  const [error, setError] = useState("");
+  const [success, setSuccess] = useState("");
+  const [copied, setCopied] = useState(false);
 
-  const validateForm = () => {
-    const newErrors = {};
-    
-    if (!email) {
-      newErrors.email = "Email is required";
-    } else if (!/\S+@\S+\.\S+/.test(email)) {
-      newErrors.email = "Please enter a valid email";
-    }
-    
-    if (!password) {
-      newErrors.password = "Password is required";
-    } else if (password.length < 8) {
-      newErrors.password = "Password must be at least 8 characters";
-    }
-
-    setErrors(newErrors);
-    return Object.keys(newErrors).length === 0;
+  // Generate random 6-digit OTP
+  const generateOTP = () => {
+    return Math.floor(100000 + Math.random() * 900000).toString();
   };
 
-  const handleSubmit = async (e) => {
+  // Copy OTP to clipboard
+  const copyOTP = () => {
+    navigator.clipboard.writeText(generatedOtp);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  };
+
+  // Countdown timer for resend OTP
+  useEffect(() => {
+    let interval;
+    if (otpSent && countdown > 0 && !isVerified) {
+      interval = setInterval(() => {
+        setCountdown((prev) => prev - 1);
+      }, 1000);
+    }
+    return () => clearInterval(interval);
+  }, [otpSent, countdown, isVerified]);
+
+  const validateEmail = () => {
+    if (!email) {
+      setError("Email is required");
+      return false;
+    } else if (!/\S+@\S+\.\S+/.test(email)) {
+      setError("Please enter a valid email");
+      return false;
+    }
+    setError("");
+    return true;
+  };
+
+  const handleSendOTP = async (e) => {
     e.preventDefault();
     
-    if (!validateForm()) return;
+    if (!validateEmail()) return;
 
     setIsLoading(true);
+    setError("");
     
     // Simulate API call
-    await new Promise(resolve => setTimeout(resolve, 1500));
+    await new Promise(resolve => setTimeout(resolve, 1200));
+    
+    // Generate random OTP
+    const newOtp = generateOTP();
+    setGeneratedOtp(newOtp);
     
     setIsLoading(false);
-    onLogin();
+    setOtpSent(true);
+    setCountdown(30);
   };
 
-  const handleSocialLogin = (provider) => {
-    // Handle social login
-    console.log(`Login with ${provider}`);
+  const handleVerifyOTP = async (e) => {
+    e.preventDefault();
+    
+    if (!otp) {
+      setError("Please enter the OTP");
+      return;
+    }
+
+    setIsLoading(true);
+    setError("");
+    
+    // Simulate API call
+    await new Promise(resolve => setTimeout(resolve, 1000));
+    
+    // Check if OTP is correct
+    if (otp === generatedOtp) {
+      setIsLoading(false);
+      setIsVerified(true);
+      setSuccess("Verification successful!");
+      // Trigger login after success
+      setTimeout(() => {
+        onLogin();
+      }, 1500);
+    } else {
+      setIsLoading(false);
+      setError("Invalid OTP. Please try again.");
+    }
+  };
+
+  const handleResendOTP = async () => {
+    if (countdown > 0) return;
+    
+    setIsLoading(true);
+    setError("");
+    setOtp("");
+    
+    // Simulate API call
+    await new Promise(resolve => setTimeout(resolve, 1000));
+    
+    // Generate new OTP
+    const newOtp = generateOTP();
+    setGeneratedOtp(newOtp);
+    
+    setIsLoading(false);
+    setCountdown(30);
+    setSuccess("New OTP sent successfully!");
+    setTimeout(() => setSuccess(""), 3000);
+  };
+
+  const handleOtpChange = (e) => {
+    const value = e.target.value.replace(/\D/g, "").slice(0, 6);
+    setOtp(value);
+    if (error) setError("");
+  };
+
+  const handleSubmit = otpSent ? handleVerifyOTP : handleSendOTP;
+
+  // Handle back button - reset OTP flow
+  const handleBack = () => {
+    setOtpSent(false);
+    setOtp("");
+    setGeneratedOtp("");
+    setCountdown(30);
+    setError("");
+    setSuccess("");
   };
 
   return (
@@ -70,6 +156,35 @@ const LoginScreen = ({ onLogin, onNavigateToRegister }) => {
         {/* Grid Pattern */}
         <div className="absolute inset-0 bg-[linear-gradient(rgba(99,102,241,0.02)_1px,transparent_1px),linear-gradient(90deg,rgba(99,102,241,0.02)_1px,transparent_1px)] bg-[size:60px_60px]" />
       </div>
+
+      {/* OTP Display - Top Right Corner */}
+      {otpSent && generatedOtp && (
+        <motion.div
+          initial={{ opacity: 0, x: 20 }}
+          animate={{ opacity: 1, x: 0 }}
+          className="absolute top-4 right-4 z-20"
+        >
+          <div className="bg-gradient-to-r from-primary-600/90 to-secondary-600/90 backdrop-blur-sm border border-white/10 rounded-xl p-3 shadow-lg">
+            <p className="text-xs text-white/70 mb-1">Test OTP</p>
+            <div className="flex items-center gap-2">
+              <span className="text-2xl font-mono font-bold text-white tracking-wider">
+                {generatedOtp}
+              </span>
+              <button
+                onClick={copyOTP}
+                className="p-1.5 hover:bg-white/10 rounded-lg transition-colors"
+                title="Copy OTP"
+              >
+                {copied ? (
+                  <Check className="w-4 h-4 text-green-400" />
+                ) : (
+                  <Copy className="w-4 h-4 text-white/70" />
+                )}
+              </button>
+            </div>
+          </div>
+        </motion.div>
+      )}
 
       {/* Main Container */}
       <motion.div
@@ -94,188 +209,180 @@ const LoginScreen = ({ onLogin, onNavigateToRegister }) => {
             </div>
           </motion.div>
           
-          <h1 className="text-3xl font-bold text-white mb-2">Welcome Back</h1>
-          <p className="text-slate-400">Sign in to access your security dashboard</p>
+          <h1 className="text-3xl font-bold text-white mb-2">
+            {isVerified ? "Welcome!" : "Welcome Back"}
+          </h1>
+          <p className="text-slate-400">
+            {isVerified 
+              ? "Authenticating your account..." 
+              : otpSent 
+                ? "Enter the code sent to your email" 
+                : "Sign in to access your security dashboard"
+            }
+          </p>
         </div>
+
+        {/* Back Button - Only show when OTP is sent */}
+        {otpSent && !isVerified && (
+          <motion.button
+            initial={{ opacity: 0, x: -10 }}
+            animate={{ opacity: 1, x: 0 }}
+            type="button"
+            onClick={handleBack}
+            className="absolute top-0 left-0 flex items-center gap-2 text-slate-400 hover:text-white transition-colors"
+          >
+            <ArrowLeft className="w-5 h-5" />
+            <span className="text-sm font-medium">Back</span>
+          </motion.button>
+        )}
 
         {/* Login Form Card */}
         <div className="card">
-          <form onSubmit={handleSubmit} className="space-y-5">
-            {/* Email Input */}
-            <div className="space-y-2">
-              <label htmlFor="email" className="input-label">Email Address</label>
-              <div className="relative">
-                <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400" />
-                <input
-                  id="email"
-                  type="email"
-                  value={email}
-                  onChange={(e) => {
-                    setEmail(e.target.value);
-                    if (errors.email) setErrors({ ...errors, email: null });
-                  }}
-                  placeholder="you@example.com"
-                  className={`input-field pl-12 ${errors.email ? 'input-error' : ''}`}
-                />
-              </div>
-              {errors.email && (
-                <motion.p 
-                  initial={{ opacity: 0, y: -10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  className="input-error-message"
-                >
-                  {errors.email}
-                </motion.p>
-              )}
-            </div>
-
-            {/* Password Input */}
-            <div className="space-y-2">
-              <div className="flex items-center justify-between">
-                <label htmlFor="password" className="input-label mb-0">Password</label>
-                <button type="button" className="text-sm text-primary-400 hover:text-primary-300 transition-colors">
-                  Forgot password?
-                </button>
-              </div>
-              <div className="relative">
-                <Lock className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400" />
-                <input
-                  id="password"
-                  type={showPassword ? "text" : "password"}
-                  value={password}
-                  onChange={(e) => {
-                    setPassword(e.target.value);
-                    if (errors.password) setErrors({ ...errors, password: null });
-                  }}
-                  placeholder="••••••••"
-                  className={`input-field pl-12 pr-12 ${errors.password ? 'input-error' : ''}`}
-                />
-                <button
-                  type="button"
-                  onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-300 transition-colors"
-                >
-                  {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
-                </button>
-              </div>
-              {errors.password && (
-                <motion.p 
-                  initial={{ opacity: 0, y: -10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  className="input-error-message"
-                >
-                  {errors.password}
-                </motion.p>
-              )}
-            </div>
-
-            {/* Remember Me */}
-            <div className="flex items-center gap-3">
-              <button
-                type="button"
-                onClick={() => setRememberMe(!rememberMe)}
-                className={`w-5 h-5 rounded-md border-2 flex items-center justify-center transition-all ${
-                  rememberMe 
-                    ? 'bg-primary-500 border-primary-500' 
-                    : 'border-slate-600 hover:border-slate-500'
-                }`}
+          <AnimatePresence mode="wait">
+            {isVerified ? (
+              // Success State
+              <motion.div
+                initial={{ opacity: 0, scale: 0.9 }}
+                animate={{ opacity: 1, scale: 1 }}
+                className="text-center py-8"
               >
-                {rememberMe && (
-                  <motion.svg
-                    initial={{ scale: 0 }}
-                    animate={{ scale: 1 }}
-                    className="w-3 h-3 text-white"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
+                <motion.div
+                  initial={{ scale: 0 }}
+                  animate={{ scale: 1 }}
+                  transition={{ type: "spring", stiffness: 200, damping: 15 }}
+                  className="inline-flex items-center justify-center w-20 h-20 bg-success-500/20 rounded-full mb-4"
+                >
+                  <CheckCircle2 className="w-10 h-10 text-success-500" />
+                </motion.div>
+                <h2 className="text-xl font-semibold text-white mb-2">Verification Successful</h2>
+                <p className="text-slate-400">Redirecting to dashboard...</p>
+              </motion.div>
+            ) : (
+              // Login Form
+              <motion.form
+                initial={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                onSubmit={handleSubmit}
+                className="space-y-6"
+              >
+                {/* Email Input */}
+                <div className="space-y-2">
+                  <label htmlFor="email" className="input-label">Email Address</label>
+                  <input
+                    id="email"
+                    type="email"
+                    value={email}
+                    onChange={(e) => {
+                      setEmail(e.target.value);
+                      if (error) setError("");
+                    }}
+                    placeholder="you@example.com"
+                    disabled={otpSent}
+                    className={`input-field ${error && !otpSent ? 'input-error' : ''} ${otpSent ? 'opacity-60 cursor-not-allowed' : ''}`}
+                  />
+                </div>
+
+                {/* OTP Input Section */}
+                {otpSent && (
+                  <motion.div
+                    initial={{ opacity: 0, y: -10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.3 }}
+                    className="space-y-4"
                   >
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" />
-                  </motion.svg>
+                    {/* OTP sent message */}
+                    <div className="bg-success-500/10 border border-success-500/20 rounded-xl p-4 text-center">
+                      <div className="w-10 h-10 bg-success-500/20 rounded-full flex items-center justify-center mx-auto mb-2">
+                        <CheckCircle2 className="w-5 h-5 text-success-500" />
+                      </div>
+                      <p className="text-sm text-success-400 font-medium">OTP sent successfully!</p>
+                      <p className="text-xs text-slate-400 mt-1">We've sent a verification code to</p>
+                      <p className="text-sm text-white font-medium">{email}</p>
+                    </div>
+
+                    {/* OTP Input */}
+                    <div className="space-y-2">
+                      <label htmlFor="otp" className="input-label text-center block">Enter Verification Code</label>
+                      <input
+                        id="otp"
+                        type="text"
+                        value={otp}
+                        onChange={handleOtpChange}
+                        placeholder="------"
+                        className={`input-field text-center text-3xl tracking-[0.5em] font-mono !py-4 ${error ? 'input-error' : 'focus:border-primary-500'}`}
+                        maxLength={6}
+                        inputMode="numeric"
+                        autoComplete="one-time-code"
+                      />
+                    </div>
+                    
+                    {/* Resend OTP */}
+                    <div className="flex items-center justify-center gap-2 pt-2">
+                      <span className="text-sm text-slate-400">
+                        {countdown > 0 ? (
+                          <>Didn't receive? Resend in <span className="text-primary-400 font-semibold">{countdown}s</span></>
+                        ) : (
+                          <button
+                            type="button"
+                            onClick={handleResendOTP}
+                            disabled={isLoading}
+                            className="flex items-center gap-1.5 text-primary-400 hover:text-primary-300 transition-colors font-semibold"
+                          >
+                            <RotateCcw className="w-4 h-4" />
+                            Resend OTP
+                          </button>
+                        )}
+                      </span>
+                    </div>
+                  </motion.div>
                 )}
-              </button>
-              <span className="text-sm text-slate-400">Remember me for 30 days</span>
-            </div>
 
-            {/* Submit Button */}
-            <button
-              type="submit"
-              disabled={isLoading}
-              className="btn-primary w-full group"
-            >
-              {isLoading ? (
-                <>
-                  <Loader2 className="w-5 h-5 animate-spin" />
-                  Signing in...
-                </>
-              ) : (
-                <>
-                  Sign In
-                  <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-                </>
-              )}
-            </button>
-          </form>
+                {/* Success Message */}
+                {success && !otpSent && (
+                  <motion.p 
+                    initial={{ opacity: 0, y: -10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    className="text-sm text-success-500 text-center"
+                  >
+                    {success}
+                  </motion.p>
+                )}
 
-          {/* Divider */}
-          <div className="relative my-6">
-            <div className="absolute inset-0 flex items-center">
-              <div className="w-full border-t border-brand-border" />
-            </div>
-            <div className="relative flex justify-center">
-              <span className="bg-brand-card px-4 text-sm text-slate-500">or continue with</span>
-            </div>
-          </div>
+                {/* Error Message */}
+                {error && (
+                  <motion.p 
+                    initial={{ opacity: 0, y: -10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    className="input-error-message flex items-center justify-center gap-2"
+                  >
+                    <XCircle className="w-4 h-4" />
+                    {error}
+                  </motion.p>
+                )}
 
-          {/* Social Login Buttons */}
-          <div className="grid grid-cols-3 gap-3">
-            <SocialButton 
-              icon={<Chrome className="w-5 h-5" />} 
-              onClick={() => handleSocialLogin('Google')}
-              label="Google"
-            />
-            <SocialButton 
-              icon={<Apple className="w-5 h-5" />} 
-              onClick={() => handleSocialLogin('Apple')}
-              label="Apple"
-            />
-            <SocialButton 
-              icon={<Github className="w-5 h-5" />} 
-              onClick={() => handleSocialLogin('GitHub')}
-              label="GitHub"
-            />
-          </div>
+                {/* Submit Button */}
+                <button
+                  type="submit"
+                  disabled={isLoading}
+                  className="btn-primary w-full !py-4 text-lg font-semibold"
+                >
+                  {isLoading ? (
+                    <span className="flex items-center gap-2">
+                      <Loader2 className="w-5 h-5 animate-spin" />
+                      {otpSent ? "Verifying..." : "Sending OTP..."}
+                    </span>
+                  ) : (
+                    otpSent ? "Verify OTP" : "Send OTP"
+                  )}
+                </button>
+              </motion.form>
+            )}
+          </AnimatePresence>
         </div>
-
-        {/* Register Link */}
-        <p className="text-center mt-6 text-slate-400">
-          Don't have an account?{" "}
-          <button 
-            onClick={onNavigateToRegister}
-            className="text-primary-400 font-semibold hover:text-primary-300 transition-colors"
-          >
-            Create account
-          </button>
-        </p>
-
-        {/* Footer */}
-        <p className="text-center mt-8 text-slate-600 text-xs">
-          Protected by enterprise-grade encryption
-        </p>
       </motion.div>
     </div>
   );
 };
-
-const SocialButton = ({ icon, onClick, label }) => (
-  <button
-    type="button"
-    onClick={onClick}
-    className="btn-secondary flex items-center justify-center gap-2 py-3"
-    aria-label={`Sign in with ${label}`}
-  >
-    {icon}
-  </button>
-);
 
 export default LoginScreen;
 

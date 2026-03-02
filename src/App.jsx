@@ -6,19 +6,16 @@ import { Shield } from "lucide-react";
 import SplashScreen from "./components/SplashScreen";
 import LoginScreen from "./components/LoginScreen";
 import RegistrationScreen from "./components/RegistrationScreen";
-import Dashboard from "./components/Dashboard";
 import Scanner from "./components/Scanner";
 import Results from "./components/Results";
 import PasswordAnalyzer from "./components/PasswordAnalyzer";
-import ProfilePage from "./components/ProfilePage";
-import SettingsPage from "./components/SettingsPage";
 import BottomNavigation from "./components/BottomNavigation";
 import { generateBreachReport } from "./utils/simulationEngine";
 
 function App() {
   const [appState, setAppState] = useState("splash"); // splash, auth, main
   const [authView, setAuthView] = useState("login"); // login, register
-  const [currentView, setCurrentView] = useState("dashboard");
+  const [currentView, setCurrentView] = useState("scanner");
   const [scanResult, setScanResult] = useState(null);
   const [reportData, setReportData] = useState(null);
 
@@ -30,13 +27,13 @@ function App() {
   // Handle login
   const handleLogin = () => {
     setAppState("main");
-    setCurrentView("dashboard");
+    setCurrentView("scanner");
   };
 
   // Handle register
   const handleRegister = () => {
     setAppState("main");
-    setCurrentView("dashboard");
+    setCurrentView("scanner");
   };
 
   // Navigation
@@ -79,9 +76,6 @@ function App() {
   // Render main content
   const renderMainContent = () => {
     switch (currentView) {
-      case "dashboard":
-        return <Dashboard onNavigate={handleNavigate} />;
-      
       case "scanner":
         return (
           <div className="space-y-6 pt-6">
@@ -154,14 +148,23 @@ function App() {
           </div>
         );
       
-      case "profile":
-        return <ProfilePage onLogout={() => setAppState("auth")} />;
-      
-      case "settings":
-        return <SettingsPage />;
-      
       default:
-        return <Dashboard onNavigate={handleNavigate} />;
+        return (
+          <div className="space-y-6 pt-6">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="text-center"
+            >
+              <h1 className="text-3xl font-bold text-white mb-2">Identity Scanner</h1>
+              <p className="text-slate-400">Analyze your digital footprint for exposures</p>
+            </motion.div>
+            <Scanner 
+              onScanComplete={handleScanComplete}
+              onNavigateToResults={() => setCurrentView("results")}
+            />
+          </div>
+        );
     }
   };
 
@@ -208,7 +211,7 @@ function App() {
               <header className="hidden md:flex items-center justify-between px-6 py-4 border-b border-brand-border/50 backdrop-blur-sm sticky top-0 z-40 bg-brand-deep/80">
                 <div 
                   className="flex items-center gap-3 cursor-pointer"
-                  onClick={() => setCurrentView("dashboard")}
+                  onClick={() => setCurrentView("scanner")}
                 >
                   <div className="relative">
                     <div className="absolute inset-0 bg-gradient-to-r from-primary-500 to-secondary-500 rounded-xl blur-md opacity-50" />
@@ -222,11 +225,8 @@ function App() {
                 {/* Desktop Nav */}
                 <nav className="flex gap-1 bg-brand-card/50 backdrop-blur-sm p-1.5 rounded-xl border border-brand-border">
                   {[
-                    { id: 'dashboard', label: 'Dashboard' },
                     { id: 'scanner', label: 'Scanner' },
                     { id: 'password', label: 'Password' },
-                    { id: 'profile', label: 'Profile' },
-                    { id: 'settings', label: 'Settings' },
                   ].map((item) => (
                     <button
                       key={item.id}

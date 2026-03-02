@@ -1,19 +1,13 @@
 import { motion } from "framer-motion";
 import { 
-  Home, 
   Search, 
-  Key, 
-  User,
-  Settings
+  Key
 } from "lucide-react";
 
 const BottomNavigation = ({ currentView, onNavigate }) => {
   const navItems = [
-    { id: 'dashboard', label: 'Home', icon: Home },
     { id: 'scanner', label: 'Scan', icon: Search },
     { id: 'password', label: 'Password', icon: Key },
-    { id: 'profile', label: 'Profile', icon: User },
-    { id: 'settings', label: 'Settings', icon: Settings },
   ];
 
   return (
