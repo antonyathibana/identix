@@ -1,0 +1,275 @@
+import { motion } from "framer-motion";
+import { 
+  AlertTriangle, 
+  ShieldAlert, 
+  FileText, 
+  CheckCircle2, 
+  XCircle, 
+  AlertCircle,
+  ArrowRight,
+  ExternalLink,
+  Copy,
+  Mail,
+  Phone,
+  User
+} from "lucide-react";
+
+const Results = ({ target, reportData, onViewDetails, onReset }) => {
+  const { score, riskLevel, breaches } = reportData;
+  
+  const getNeedleColor = () => {
+    if (score < 40) return "#10b981";
+    if (score < 70) return "#f59e0b";
+    return "#ef4444";
+  };
+
+  const getRiskIcon = () => {
+    if (score < 40) return <CheckCircle2 className="w-8 h-8" />;
+    if (score < 70) return <AlertCircle className="w-8 h-8" />;
+    return <XCircle className="w-8 h-8" />;
+  };
+
+  const getRiskColor = () => {
+    if (score < 40) return "text-success-400";
+    if (score < 70) return "text-warning-400";
+    return "text-error-400";
+  };
+
+  const getRiskBg = () => {
+    if (score < 40) return "bg-success-500/10 border-success-500/20";
+    if (score < 70) return "bg-warning-500/10 border-warning-500/20";
+    return "bg-error-500/10 border-error-500/20";
+  };
+
+  const copyToClipboard = (text) => {
+    navigator.clipboard.writeText(text);
+  };
+
+  return (
+    <div className="max-w-4xl mx-auto space-y-6 pb-24">
+      {/* Header Card */}
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        className="card"
+      >
+        <div className="flex flex-col lg:flex-row items-center gap-8">
+          {/* Target Info */}
+          <div className="flex-1 text-center lg:text-left">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-700/50 text-slate-300 text-xs font-medium mb-4">
+              <Mail className="w-3 h-3" />
+              Analysis Target
+            </div>
+            <h2 className="text-2xl lg:text-3xl font-bold text-white mb-2 break-all">
+              {target}
+            </h2>
+            <p className="text-slate-400 text-sm mb-4">
+              Scan complete • {breaches.length} exposure{breaches.length !== 1 ? 's' : ''} found
+            </p>
+            
+            <div className="flex flex-wrap justify-center lg:justify-start gap-2">
+              <button
+                onClick={() => copyToClipboard(target)}
+                className="btn-ghost btn-sm text-slate-400"
+              >
+                <Copy className="w-4 h-4" />
+                Copy
+              </button>
+              <button
+                onClick={onReset}
+                className="btn-ghost btn-sm text-slate-400"
+              >
+                <User className="w-4 h-4" />
+                New Scan
+              </button>
+            </div>
+          </div>
+
+          {/* Score Gauge */}
+          <div className="relative">
+            <div className="w-48 h-48 lg:w-56 lg:h-56">
+              <svg className="w-full h-full transform -rotate-90" viewBox="0 0 100 100">
+                {/* Background */}
+                <circle
+                  cx="50"
+                  cy="50"
+                  r="42"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="8"
+                  className="text-slate-700"
+                />
+                {/* Progress */}
+                <motion.circle
+                  cx="50"
+                  cy="50"
+                  r="42"
+                  fill="none"
+                  stroke={getNeedleColor()}
+                  strokeWidth="8"
+                  strokeLinecap="round"
+                  strokeDasharray="264"
+                  initial={{ strokeDashoffset: 264 }}
+                  animate={{ strokeDashoffset: 264 - (264 * score) / 100 }}
+                  transition={{ duration: 1.5, ease: "easeOut" }}
+                />
+              </svg>
+              
+              {/* Center Content */}
+              <div className="absolute inset-0 flex flex-col items-center justify-center">
+                <motion.span 
+                  initial={{ scale: 0 }}
+                  animate={{ scale: 1 }}
+                  transition={{ delay: 0.5, type: "spring" }}
+                  className={`text-4xl lg:text-5xl font-bold ${getRiskColor()}`}
+                >
+                  {score}
+                </motion.span>
+                <span className="text-slate-500 text-xs">out of 100</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Risk Badge */}
+        <motion.div 
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.8 }}
+          className={`mt-6 flex items-center justify-center gap-2 py-3 px-6 rounded-xl border ${getRiskBg()}`}
+        >
+          <span className={getRiskColor()}>{getRiskIcon()}</span>
+          <span className={`font-semibold ${getRiskColor()}`}>
+            {riskLevel} RISK
+          </span>
+        </motion.div>
+      </motion.div>
+
+      {/* Breach Summary */}
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.2 }}
+        className="card"
+      >
+        <div className="flex items-center justify-between mb-6">
+          <h3 className="text-lg font-semibold text-white flex items-center gap-2">
+            <ShieldAlert className="w-5 h-5 text-primary-400" />
+            Detected Exposures
+          </h3>
+          <span className="badge-primary">
+            {breaches.length} Found
+          </span>
+        </div>
+
+        {breaches.length > 0 ? (
+          <div className="space-y-3">
+            {breaches.slice(0, 4).map((breach, index) => (
+              <motion.div
+                key={index}
+                initial={{ opacity: 0, x: -20 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ delay: 0.3 + index * 0.1 }}
+                className="flex items-center justify-between p-4 rounded-xl bg-slate-800/30 hover:bg-slate-800/50 transition-colors group"
+              >
+                <div className="flex items-center gap-4">
+                  <div className="p-2 rounded-lg bg-error-500/10">
+                    <AlertTriangle className="w-4 h-4 text-error-400" />
+                  </div>
+                  <div>
+                    <h4 className="text-white font-medium">{breach.name}</h4>
+                    <p className="text-slate-400 text-sm">{breach.date}</p>
+                  </div>
+                </div>
+                <div className="flex items-center gap-2">
+                  <span className="text-xs bg-error-500/10 text-error-400 px-2 py-1 rounded border border-error-500/20">
+                    BREACHED
+                  </span>
+                  <ExternalLink className="w-4 h-4 text-slate-500 group-hover:text-primary-400 transition-colors" />
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        ) : (
+          <div className="flex items-center justify-center py-8">
+            <div className="text-center">
+              <div className="w-16 h-16 rounded-full bg-success-500/10 flex items-center justify-center mx-auto mb-4">
+                <CheckCircle2 className="w-8 h-8 text-success-400" />
+              </div>
+              <h4 className="text-white font-medium mb-1">No Breaches Found</h4>
+              <p className="text-slate-400 text-sm">Your digital identity appears secure.</p>
+            </div>
+          </div>
+        )}
+      </motion.div>
+
+      {/* Recommendations */}
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.4 }}
+        className="card"
+      >
+        <h3 className="text-lg font-semibold text-white mb-6 flex items-center gap-2">
+          <FileText className="w-5 h-5 text-secondary-400" />
+          Recommended Actions
+        </h3>
+
+        <div className="space-y-4">
+          {score >= 70 && (
+            <div className="p-4 rounded-xl bg-error-500/5 border border-error-500/10">
+              <h4 className="text-error-400 font-medium mb-1">Critical Action Required</h4>
+              <p className="text-slate-400 text-sm mb-3">
+                Your data was found in multiple breaches. Consider enabling 2FA on all accounts immediately.
+              </p>
+              <button className="btn-primary btn-sm">
+                Enable 2FA Now
+                <ArrowRight className="w-4 h-4" />
+              </button>
+            </div>
+          )}
+
+          <div className="p-4 rounded-xl bg-slate-800/30 border border-brand-border">
+            <h4 className="text-white font-medium mb-1">Enable Two-Factor Authentication</h4>
+            <p className="text-slate-400 text-sm">
+              Add an extra layer of security to your accounts using authenticator apps or hardware keys.
+            </p>
+          </div>
+
+          <div className="p-4 rounded-xl bg-slate-800/30 border border-brand-border">
+            <h4 className="text-white font-medium mb-1">Update Compromised Passwords</h4>
+            <p className="text-slate-400 text-sm">
+              Change passwords for any accounts that may have been affected by known data breaches.
+            </p>
+          </div>
+
+          <div className="p-4 rounded-xl bg-slate-800/30 border border-brand-border">
+            <h4 className="text-white font-medium mb-1">Monitor Your Identity</h4>
+            <p className="text-slate-400 text-sm">
+              Set up alerts to be notified if your information appears in new data breaches.
+            </p>
+          </div>
+        </div>
+      </motion.div>
+
+      {/* CTA Button */}
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.6 }}
+      >
+        <button
+          onClick={onViewDetails}
+          className="btn-primary w-full btn-lg group"
+        >
+          <FileText className="w-5 h-5" />
+          View Full Detailed Report
+          <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+        </button>
+      </motion.div>
+    </div>
+  );
+};
+
+export default Results;
+

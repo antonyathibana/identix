@@ -1,0 +1,899 @@
+{
+  "version": 1.1,
+  "atDirectives": {
+    "@theme": {
+      "description": "Tailwind CSS v4 theme customization block",
+      "references": [
+        {
+          "name": "Tailwind CSS v4 Documentation",
+          "url": "https://tailwindcss.com/docs/theme"
+        }
+      ]
+    },
+    "@utility": {
+      "description": "Tailwind CSS v4 custom utility definition",
+      "references": [
+        {
+          "name": "Tailwind CSS v4 Documentation",
+          "url": "https://tailwindcss.com/docs/utilities"
+        }
+      ]
+    },
+    "@layer": {
+      "description": "Tailwind CSS layer definition (base, components, utilities)",
+      "references": [
+        {
+          "name": "Tailwind CSS Documentation",
+          "url": "https://tailwindcss.com/docs/layers"
+        }
+      ]
+    },
+    "@config": {
+      "description": "Tailwind CSS configuration file path",
+      "references": [
+        {
+          "name": "Tailwind CSS Documentation",
+          "url": "https://tailwindcss.com/docs/configuration"
+        }
+      ]
+    },
+    "@plugin": {
+      "description": "Tailwind CSS plugin loading",
+      "references": [
+        {
+          "name": "Tailwind CSS Documentation",
+          "url": "https://tailwindcss.com/docs/plugins"
+        }
+      ]
+    },
+    "@source": {
+      "description": "Tailwind CSS scan source paths",
+      "references": [
+        {
+          "name": "Tailwind CSS Documentation",
+          "url": "https://tailwindcss.com/docs/content"
+        }
+      ]
+    },
+    "@import": {
+      "description": "Import external CSS files",
+      "references": [
+        {
+          "name": "MDN: @import",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/@import"
+        }
+      ]
+    },
+    "@keyframes": {
+      "description": "Define CSS animations",
+      "references": [
+        {
+          "name": "MDN: @keyframes",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/@keyframes"
+        }
+      ]
+    },
+    "@font-face": {
+      "description": "Define custom fonts",
+      "references": [
+        {
+          "name": "MDN: @font-face",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face"
+        }
+      ]
+    },
+    "@media": {
+      "description": "Media queries for responsive design",
+      "references": [
+        {
+          "name": "MDN: @media",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/@media"
+        }
+      ]
+    },
+    "@supports": {
+      "description": "Feature queries",
+      "references": [
+        {
+          "name": "MDN: @supports",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/@supports"
+        }
+      ]
+    },
+    "@viewport": {
+      "description": "Viewport configuration for responsive design",
+      "references": [
+        {
+          "name": "MDN: @viewport",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/@viewport"
+        }
+      ]
+    },
+    "-webkit-keyframes": {
+      "description": "WebKit vendor prefix for animations",
+      "references": [
+        {
+          "name": "MDN: @keyframes",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/@keyframes"
+        }
+      ]
+    },
+    "-webkit-media-screen": {
+      "description": "WebKit media screen query",
+      "references": [
+        {
+          "name": "MDN: @media",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/@media"
+        }
+      ]
+    }
+  },
+  "pseudoClasses": {
+    "hover": {
+      "description": "Style applied when mouse hovers over element",
+      "references": [
+        {
+          "name": "MDN: :hover",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/:hover"
+        }
+      ]
+    },
+    "focus": {
+      "description": "Style applied when element receives focus",
+      "references": [
+        {
+          "name": "MDN: :focus",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/:focus"
+        }
+      ]
+    },
+    "active": {
+      "description": "Style applied when element is being activated",
+      "references": [
+        {
+          "name": "MDN: :active",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/:active"
+        }
+      ]
+    },
+    "visited": {
+      "description": "Style applied to visited links",
+      "references": [
+        {
+          "name": "MDN: :visited",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/:visited"
+        }
+      ]
+    },
+    "checked": {
+      "description": "Style applied to checked checkboxes/radio buttons",
+      "references": [
+        {
+          "name": "MDN: :checked",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/:checked"
+        }
+      ]
+    },
+    "disabled": {
+      "description": "Style applied to disabled elements",
+      "references": [
+        {
+          "name": "MDN: :disabled",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/:disabled"
+        }
+      ]
+    },
+    "enabled": {
+      "description": "Style applied to enabled elements",
+      "references": [
+        {
+          "name": "MDN: :enabled",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/:enabled"
+        }
+      ]
+    },
+    "first": {
+      "description": "Style applied to first child",
+      "references": [
+        {
+          "name": "MDN: :first",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/:first"
+        }
+      ]
+    },
+    "last": {
+      "description": "Style applied to last child",
+      "references": [
+        {
+          "name": "MDN: :last",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/:last"
+        }
+      ]
+    },
+    "odd": {
+      "description": "Style applied to odd-indexed children",
+      "references": [
+        {
+          "name": "MDN: :nth-child",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/:nth-child"
+        }
+      ]
+    },
+    "even": {
+      "description": "Style applied to even-indexed children",
+      "references": [
+        {
+          "name": "MDN: :nth-child",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/:nth-child"
+        }
+      ]
+    },
+    "before": {
+      "description": "Create pseudo-element before element content",
+      "references": [
+        {
+          "name": "MDN: ::before",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/::before"
+        }
+      ]
+    },
+    "after": {
+      "description": "Create pseudo-element after element content",
+      "references": [
+        {
+          "name": "MDN: ::after",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/::after"
+        }
+      ]
+    },
+    "placeholder": {
+      "description": "Style form input placeholder text",
+      "references": [
+        {
+          "name": "MDN: ::placeholder",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/::placeholder"
+        }
+      ]
+    },
+    "selection": {
+      "description": "Style selected text",
+      "references": [
+        {
+          "name": "MDN: ::selection",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/::selection"
+        }
+      ]
+    },
+    "first-letter": {
+      "description": "Style first letter of element",
+      "references": [
+        {
+          "name": "MDN: ::first-letter",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/::first-letter"
+        }
+      ]
+    },
+    "first-line": {
+      "description": "Style first line of element",
+      "references": [
+        {
+          "name": "MDN: ::first-line",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/::first-line"
+        }
+      ]
+    },
+    "focus-visible": {
+      "description": "Style applied when element is focused and visible",
+      "references": [
+        {
+          "name": "MDN: :focus-visible",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/:focus-visible"
+        }
+      ]
+    },
+    "focus-within": {
+      "description": "Style applied when element or descendant is focused",
+      "references": [
+        {
+          "name": "MDN: :focus-within",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/:focus-within"
+        }
+      ]
+    },
+    "fullscreen": {
+      "description": "Style applied when element is in fullscreen mode",
+      "references": [
+        {
+          "name": "MDN: :fullscreen",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/:fullscreen"
+        }
+      ]
+    },
+    "placeholder-shown": {
+      "description": "Style applied when placeholder is visible",
+      "references": [
+        {
+          "name": "MDN: :placeholder-shown",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/:placeholder-shown"
+        }
+      ]
+    },
+    "read-only": {
+      "description": "Style applied to read-only elements",
+      "references": [
+        {
+          "name": "MDN: :read-only",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/:read-only"
+        }
+      ]
+    },
+    "read-write": {
+      "description": "Style applied to editable elements",
+      "references": [
+        {
+          "name": "MDN: :read-write",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/:read-write"
+        }
+      ]
+    },
+    "required": {
+      "description": "Style applied to required form elements",
+      "references": [
+        {
+          "name": "MDN: :required",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/:required"
+        }
+      ]
+    },
+    "valid": {
+      "description": "Style applied to valid form elements",
+      "references": [
+        {
+          "name": "MDN: :valid",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/:valid"
+        }
+      ]
+    },
+    "invalid": {
+      "description": "Style applied to invalid form elements",
+      "references": [
+        {
+          "name": "MDN: :invalid",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/:invalid"
+        }
+      ]
+    },
+    "in-range": {
+      "description": "Style applied when value is in range",
+      "references": [
+        {
+          "name": "MDN: :in-range",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/:in-range"
+        }
+      ]
+    },
+    "out-of-range": {
+      "description": "Style applied when value is out of range",
+      "references": [
+        {
+          "name": "MDN: :out-of-range",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/:out-of-range"
+        }
+      ]
+    },
+    "optional": {
+      "description": "Style applied to optional form elements",
+      "references": [
+        {
+          "name": "MDN: :optional",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/:optional"
+        }
+      ]
+    },
+    "root": {
+      "description": "Select root element",
+      "references": [
+        {
+          "name": "MDN: :root",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/:root"
+        }
+      ]
+    },
+    "empty": {
+      "description": "Style applied to empty elements",
+      "references": [
+        {
+          "name": "MDN: :empty",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/:empty"
+        }
+      ]
+    },
+    "target": {
+      "description": "Style applied to targeted element",
+      "references": [
+        {
+          "name": "MDN: :target",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/:target"
+        }
+      ]
+    },
+    "dir": {
+      "description": "Style based on text direction",
+      "references": [
+        {
+          "name": "MDN: :dir",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/:dir"
+        }
+      ]
+    },
+    "lang": {
+      "description": "Style based on language",
+      "references": [
+        {
+          "name": "MDN: :lang",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/:lang"
+        }
+      ]
+    },
+    "not": {
+      "description": "Style elements not matching selector",
+      "references": [
+        {
+          "name": "MDN: :not",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/:not"
+        }
+      ]
+    },
+    "nth-child": {
+      "description": "Style based on nth child",
+      "references": [
+        {
+          "name": "MDN: :nth-child",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/:nth-child"
+        }
+      ]
+    },
+    "nth-last-child": {
+      "description": "Style based on nth last child",
+      "references": [
+        {
+          "name": "MDN: :nth-last-child",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/:nth-last-child"
+        }
+      ]
+    },
+    "nth-of-type": {
+      "description": "Style based on nth of type",
+      "references": [
+        {
+          "name": "MDN: :nth-of-type",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/:nth-of-type"
+        }
+      ]
+    },
+    "nth-last-of-type": {
+      "description": "Style based on nth last of type",
+      "references": [
+        {
+          "name": "MDN: :nth-last-of-type",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/:nth-last-of-type"
+        }
+      ]
+    },
+    "only-of-type": {
+      "description": "Style if only of type",
+      "references": [
+        {
+          "name": "MDN: :only-of-type",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/:only-of-type"
+        }
+      ]
+    },
+    "only-child": {
+      "description": "Style if only child",
+      "references": [
+        {
+          "name": "MDN: :only-child",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/:only-child"
+        }
+      ]
+    },
+    "default": {
+      "description": "Style default form element",
+      "references": [
+        {
+          "name": "MDN: :default",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/:default"
+        }
+      ]
+    },
+    "indeterminate": {
+      "description": "Style indeterminate state",
+      "references": [
+        {
+          "name": "MDN: :indeterminate",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/:indeterminate"
+        }
+      ]
+    },
+    "defined": {
+      "description": "Style defined custom elements",
+      "references": [
+        {
+          "name": "MDN: :defined",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/:defined"
+        }
+      ]
+    },
+    "host": {
+      "description": "Style shadow host",
+      "references": [
+        {
+          "name": "MDN: :host",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/:host"
+        }
+      ]
+    },
+    "host-context": {
+      "description": "Style shadow host based on context",
+      "references": [
+        {
+          "name": "MDN: :host-context",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/:host-context"
+        }
+      ]
+    },
+    "is": {
+      "description": "Style elements matching selector list",
+      "references": [
+        {
+          "name": "MDN: :is",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/:is"
+        }
+      ]
+    },
+    "where": {
+      "description": "Style elements matching selector list",
+      "references": [
+        {
+          "name": "MDN: :where",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/:where"
+        }
+      ]
+    },
+    "has": {
+      "description": "Style elements with matching descendants",
+      "references": [
+        {
+          "name": "MDN: :has",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/:has"
+        }
+      ]
+    },
+    "any-link": {
+      "description": "Style any link",
+      "references": [
+        {
+          "name": "MDN: :any-link",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/:any-link"
+        }
+      ]
+    },
+    "link": {
+      "description": "Style unvisited links",
+      "references": [
+        {
+          "name": "MDN: :link",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/:link"
+        }
+      ]
+    },
+    "local-link": {
+      "description": "Style links to same page",
+      "references": [
+        {
+          "name": "MDN: :local-link",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/:local-link"
+        }
+      ]
+    },
+    "target-within": {
+      "description": "Style when target or descendant is targeted",
+      "references": [
+        {
+          "name": "MDN: :target-within",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/:target-within"
+        }
+      ]
+    },
+    "user-invalid": {
+      "description": "Style with invalid input from user",
+      "references": [
+        {
+          "name": "MDN: :user-invalid",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/:user-invalid"
+        }
+      ]
+    },
+    "user-valid": {
+      "description": "Style with valid input from user",
+      "references": [
+        {
+          "name": "MDN: :user-valid",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/:user-valid"
+        }
+      ]
+    },
+    "first-child": {
+      "description": "Style first child element",
+      "references": [
+        {
+          "name": "MDN: :first-child",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/:first-child"
+        }
+      ]
+    },
+    "last-child": {
+      "description": "Style last child element",
+      "references": [
+        {
+          "name": "MDN: :last-child",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/:last-child"
+        }
+      ]
+    },
+    "nth-col": {
+      "description": "Style nth column",
+      "references": [
+        {
+          "name": "MDN: :nth-col",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/:nth-col"
+        }
+      ]
+    },
+    "nth-last-col": {
+      "description": "Style nth last column",
+      "references": [
+        {
+          "name": "MDN: :nth-last-col",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/:nth-last-col"
+        }
+      ]
+    },
+    "left": {
+      "description": "Style left page margin box",
+      "references": [
+        {
+          "name": "MDN: :left",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/:left"
+        }
+      ]
+    },
+    "right": {
+      "description": "Style right page margin box",
+      "references": [
+        {
+          "name": "MDN: :right",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/:right"
+        }
+      ]
+    },
+    "first-page": {
+      "description": "Style first page when printing",
+      "references": [
+        {
+          "name": "MDN: :first",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/:first"
+        }
+      ]
+    },
+    "blank": {
+      "description": "Style empty elements",
+      "references": [
+        {
+          "name": "MDN: :blank",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/:blank"
+        }
+      ]
+    },
+    "spelling-error": {
+      "description": "Style spelling errors",
+      "references": [
+        {
+          "name": "MDN: ::spelling-error",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/::spelling-error"
+        }
+      ]
+    },
+    "grammar-error": {
+      "description": "Style grammar errors",
+      "references": [
+        {
+          "name": "MDN: ::grammar-error",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/::grammar-error"
+        }
+      ]
+    },
+    "backdrop": {
+      "description": "Style backdrop of dialog/fullscreen",
+      "references": [
+        {
+          "name": "MDN: ::backdrop",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/::backdrop"
+        }
+      ]
+    },
+    "cue": {
+      "description": "Style WebVTT cues",
+      "references": [
+        {
+          "name": "MDN: ::cue",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/::cue"
+        }
+      ]
+    },
+    "file-selector-button": {
+      "description": "Style file input selector button",
+      "references": [
+        {
+          "name": "MDN: ::file-selector-button",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/::file-selector-button"
+        }
+      ]
+    },
+    "marker": {
+      "description": "Style list marker",
+      "references": [
+        {
+          "name": "MDN: ::marker",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/::marker"
+        }
+      ]
+    },
+    "part": {
+      "description": "Style part of shadow tree",
+      "references": [
+        {
+          "name": "MDN: ::part",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/::part"
+        }
+      ]
+    },
+    "slotted": {
+      "description": "Style slotted elements in shadow tree",
+      "references": [
+        {
+          "name": "MDN: ::slotted",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/::slotted"
+        }
+      ]
+    },
+    "view-transition": {
+      "description": "Style view transition",
+      "references": [
+        {
+          "name": "MDN: ::view-transition",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/::view-transition"
+        }
+      ]
+    },
+    "view-transition-group": {
+      "description": "Style view transition group",
+      "references": [
+        {
+          "name": "MDN: ::view-transition-group",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/::view-transition-group"
+        }
+      ]
+    },
+    "view-transition-image-pair": {
+      "description": "Style view transition image pair",
+      "references": [
+        {
+          "name": "MDN: ::view-transition-image-pair",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/::view-transition-image-pair"
+        }
+      ]
+    },
+    "view-transition-old": {
+      "description": "Style old view transition",
+      "references": [
+        {
+          "name": "MDN: ::view-transition-old",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/::view-transition-old"
+        }
+      ]
+    },
+    "view-transition-new": {
+      "description": "Style new view transition",
+      "references": [
+        {
+          "name": "MDN: ::view-transition-new",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/::view-transition-new"
+        }
+      ]
+    },
+    "picture-in-picture": {
+      "description": "Style picture-in-picture element",
+      "references": [
+        {
+          "name": "MDN: :picture-in-picture",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/:picture-in-picture"
+        }
+      ]
+    },
+    "state": {
+      "description": "Custom state pseudo-class for web components",
+      "references": [
+        {
+          "name": "CSS Working Group Draft",
+          "url": "https://drafts.csswg.org/css-states/"
+        }
+      ]
+    },
+    "prefers-reduced-motion": {
+      "description": "Style based on reduced motion preference",
+      "references": [
+        {
+          "name": "MDN: prefers-reduced-motion",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion"
+        }
+      ]
+    },
+    "prefers-reduced-transparency": {
+      "description": "Style based on reduced transparency preference",
+      "references": [
+        {
+          "name": "MDN: prefers-reduced-transparency",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-transparency"
+        }
+      ]
+    },
+    "prefers-contrast": {
+      "description": "Style based on contrast preference",
+      "references": [
+        {
+          "name": "MDN: prefers-contrast",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-contrast"
+        }
+      ]
+    },
+    "prefers-color-scheme": {
+      "description": "Style based on color scheme preference",
+      "references": [
+        {
+          "name": "MDN: prefers-color-scheme",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-color-scheme"
+        }
+      ]
+    },
+    "prefers-reduced-data": {
+      "description": "Style based on reduced data preference",
+      "references": [
+        {
+          "name": "MDN: prefers-reduced-data",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-data"
+        }
+      ]
+    },
+    "dynamic-range": {
+      "description": "Style based on dynamic range capability",
+      "references": [
+        {
+          "name": "MDN: dynamic-range",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/@media/dynamic-range"
+        }
+      ]
+    },
+    "video-dynamic-range": {
+      "description": "Style based on video dynamic range capability",
+      "references": [
+        {
+          "name": "MDN: video-dynamic-range",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/@media/video-dynamic-range"
+        }
+      ]
+    }
+  }
+}
+
